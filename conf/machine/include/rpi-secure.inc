@@ -29,8 +29,8 @@ RPI_KERNEL_DEVICETREE_OVERLAYS += "${@bb.utils.contains('MACHINE_FEATURES', 'tpm
 # Console disable serial console login in production
 SERIAL_CONSOLES_DEFAULT := "${SERIAL_CONSOLES}"
 CONSOLE_VERBOSE ?= "loglevel=7"
-CONSOLE_SILENT  ?= "console=null quiet loglevel=0"
-SERIAL_CONSOLES  = "${@bb.utils.contains('RPI_SECURITY_PROFILE', 'prod', '', '${SERIAL_CONSOLES_DEFAULT}', d)}"
+CONSOLE_SILENT  ?= "quiet loglevel=0"
+SERIAL_CONSOLES  = "${@bb.utils.contains('RPI_SECURITY_PROFILE', 'prod', '${SERIAL_CONSOLES_DEFAULT}', '${SERIAL_CONSOLES_DEFAULT}', d)}"
 CONSOLE_SELECT   = "${@bb.utils.contains('RPI_SECURITY_PROFILE', 'prod', '${CONSOLE_SILENT}', '${CONSOLE_VERBOSE}', d)}"
 
 # Kernel Command Line
